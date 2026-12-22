@@ -928,7 +928,7 @@ resize();progress=target;settled=Math.round(target);requestAnimationFrame(render
 
 
 function applyArchive(data){
- if(!Array.isArray(data.rows)||!data.rows.length||!Array.isArray(data.queue)||!data.date||data.date===syncDate)return;
+ if(!Array.isArray(data.rows)||!Array.isArray(data.queue)||!data.date||!Number.isFinite(Date.parse(data.date))||(syncDate&&Date.parse(data.date)<=Date.parse(syncDate)))return;
  const scroll=library.scrollTop;
  watched=data.rows;queue=data.queue;syncDate=data.date;
  films=mapFilms(watched);total=sumTime(films);cancelAnimationFrame(counter);
@@ -943,16 +943,20 @@ function applyArchive(data){
  try{localStorage.setItem('mad-watch-1',JSON.stringify(data))}catch{}
 }
 try{applyArchive(JSON.parse(localStorage.getItem('mad-watch-1')))}catch{}
-const service='https://raw.githubusercontent.com/ayushraj300305/ayushraj300305.github.io/main/archive.json';
+const service='/archive.json';
+const fallbackService='https://raw.githubusercontent.com/ayushraj300305/ayushraj300305.github.io/main/archive.json';
 let busy=false,lastRefresh=0;
 async function updateArchive(){
  if(document.hidden||busy||Date.now()-lastRefresh<60000)return;
  busy=true;lastRefresh=Date.now();
- try{
-  const r=await fetch(service+'?t='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
-  if(!r.ok)throw Error();
-  applyArchive(await r.json());
- }catch{}
+ for(const url of [service,fallbackService]){
+  try{
+   const r=await fetch(url+'?t='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(12000)});
+   if(!r.ok)throw Error();
+   applyArchive(await r.json());
+   break;
+  }catch{}
+ }
  if(!syncDate){
   $('updated').textContent='Could not load titles. Retrying…';if(library.open)listTitles();
   lastRefresh=0;setTimeout(updateArchive,15000)
