@@ -100,7 +100,8 @@ async function run(){
  const auth=JSON.parse(process.env.TRAKT_CONFIG||'{}');
  if(!/^[a-z0-9_-]+$/i.test(auth.user||'')||!/^[a-z0-9_-]{20,150}$/i.test(auth.client||''))throw Error('Missing Trakt configuration');
  const file='archive.json', initial=!existsSync(file);
- const archive=initial?await loadSnapshot():JSON.parse(readFileSync(file,'utf8'));
+ if(initial)throw Error('Missing archive.json. Restore the last successful archive from Git history.');
+ const archive=JSON.parse(readFileSync(file,'utf8'));
  const queue=watchlist(await getTracked(auth,'watchlist'));
  const movies=await getTracked(auth,'movies'),shows=await getTracked(auth,'shows');
  if(!movies.length||!shows.some(e=>e.seasons?.length))throw Error('Missing public viewing progress');
@@ -118,12 +119,4 @@ async function run(){
  }
 }
 
-// One-time migration of the existing public list, with no credentials.
-async function loadSnapshot(){
- const r=await fetch('https://kal-se-pakka-my-watch-history.sablelark12.chatgpt.site/archive.json',{redirect:'error'});
- if(!r.ok)throw Error('Snapshot unavailable '+r.status);
- const data=await r.json();
- if(!Array.isArray(data.rows)||data.rows.length<395)throw Error('Snapshot incomplete');
- return data;
-}
 run().catch(err=>{console.error('Sync failed:',/^(watchlist|movies|shows) [0-9]{3}$|^(Snapshot|Incomplete import|Missing public|Missing Trakt)/.test(err.message)?err.message:'Check Trakt availability and configuration');process.exitCode=1});

@@ -878,14 +878,14 @@ $('updated').textContent='Updated '+new Date(syncDate).toLocaleDateString('en-IN
  try{localStorage.setItem('mad-watch-1',JSON.stringify(data))}catch{}
 }
 try{applyArchive(JSON.parse(localStorage.getItem('mad-watch-1')))}catch{}
-const service='https://kal-se-pakka-my-watch-history.sablelark12.chatgpt.site/';
+const archiveURL='https://raw.githubusercontent.com/ayushraj300305/ayushraj300305.github.io/main/archive.json';
 let busy=false,lastRefresh=0;
 async function updateArchive(){
  if(document.hidden||busy||Date.now()-lastRefresh<60000)return;
  busy=true;lastRefresh=Date.now();
- for(const file of syncDate?['refresh.json']:['archive.json','refresh.json']){
+ for(const url of [archiveURL]){
   try{
-   const r=await fetch(service+file,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
+   const r=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
    if(!r.ok)throw Error();
    applyArchive(await r.json());
   }catch{}
