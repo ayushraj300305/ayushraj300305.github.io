@@ -2,7 +2,7 @@ name: Sync Trakt
 on:
   workflow_dispatch:
   schedule:
-    - cron: '6,16,26,36,46,56 * * * *'
+    - cron: '8-58/10 * * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/trakt.yml', 'trakt-sync.mjs']
