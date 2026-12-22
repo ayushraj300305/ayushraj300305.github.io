@@ -20,6 +20,8 @@ jobs:
       - name: Read Trakt and merge watched titles
         env:
           TRAKT_CONFIG: ${{ secrets.TRAKT_CONFIG }}
+          TRAKT_AUTH: ${{ secrets.TRAKT_AUTH }}
+          SECRET_WRITER: ${{ secrets.SECRET_WRITER }}
         run: node trakt-sync.mjs
       - name: Publish only when the list changes
         run: |
