@@ -1,0 +1,31 @@
+name: Sync Trakt
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '6,16,26,36,46,56 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/trakt.yml', 'trakt-sync.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: trakt-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read Trakt and merge watched titles
+        env:
+          TRAKT_CONFIG: ${{ secrets.TRAKT_CONFIG }}
+        run: node trakt-sync.mjs
+      - name: Publish only when the list changes
+        run: |
+          git add -- archive.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh watch archive' -- archive.json
+          git push origin HEAD:main
