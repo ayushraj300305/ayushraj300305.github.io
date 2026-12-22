@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#cdff36">
-<title>Madarchod.me — Kal Se Pakka</title>
+<title>Madarchod.me — An unhealthy obsession with fiction</title>
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Explore my movies, anime, series and Trakt watchlist.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%23cdff36'/%3E%3Cpath d='M12 27Q24 46 38 27M18 14v6m14-6v6' stroke='black' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -209,6 +209,10 @@ select{cursor:pointer;padding:0 2.65em 0 1.2em}select option{color:#111;backgrou
  #library .filters button{flex:1 1 auto}
 }
 @media(max-height:550px) and (orientation:landscape){.media h2,#s2.media h2,#s3.media h2,#s4.media h2{font-size:16vh}.mediaStats strong{font-size:10vh}.media .actions,#s3.media .actions{margin-top:2vh}}
+/* Fit the new finale headline into the existing sculpture composition. */
+#s5 h2{font-size:min(8.4vw,15vh);white-space:nowrap;line-height:.98}
+#s5 h2 em{display:inline-block}
+@media(max-aspect-ratio:1/1){#s5 h2{font-size:min(13vw,8.6svh)}}
 </style>
 </head>
 <body>
@@ -223,7 +227,7 @@ select{cursor:pointer;padding:0 2.65em 0 1.2em}select option{color:#111;backgrou
 <circle cx="944" cy="160" r="15" stroke="none" fill="currentColor"/>
 <path d="M976 164Q996 120 1001 87Q995 119 979 162C1006 119 1033 76 1042 84S1036 136 1027 159C1056 113 1079 82 1087 93C1098 109 1053 176 1098 154C1156 122 1192 66 1152 84C1125 97 1089 175 1136 165Q1162 160 1188 130"/>
 </g></svg>
-<p class="kicker" id="tag">The art of doing absolutely nothing.</p>
+<p class="kicker" id="tag">An unhealthy obsession with fiction.</p>
 </section>
 <section class="scene media" id="s1" aria-label="Movies" aria-hidden="true"><div class="copy">
 <div class="kicker"><b id="movieCount">… titles</b> The movie collection</div>
@@ -246,15 +250,14 @@ select{cursor:pointer;padding:0 2.65em 0 1.2em}select option{color:#111;backgrou
 <div class="actions"><button class="pill" id="browse" aria-haspopup="dialog">All watched</button><button class="pill" id="browseQueue" aria-haspopup="dialog">Watchlist</button></div>
 </div></section>
 <section class="scene" id="s5" aria-hidden="true"><div class="copy">
-<div class="kicker">Same time tomorrow?</div>
-<h2>Kal se<br><em>pakka.</em></h2><div class="actions"><button class="pill" id="again">Replay</button><button class="pill" id="share">My history</button></div>
+<h2>The end?<br><em>Not even close.</em></h2><div class="actions"><button class="pill" id="again">Replay</button><button class="pill" id="share">My history</button></div>
 </div></section>
 <canvas id="gl" aria-hidden="true"></canvas><button id="hit" aria-label="Spin the 3D sculpture" title="Drag to spin"></button>
 <canvas id="trails" aria-hidden="true"></canvas>
 </div>
 </main>
 <div id="menu" inert><div class="links">
-<button>Madarchod.me<small>01</small></button><button>Movies<small>02</small></button><button>Series<small>03</small></button><button>Anime<small>04</small></button><button>Total watch time<small>05</small></button><button>Kal se pakka<small>06</small></button>
+<button>Madarchod.me<small>01</small></button><button>Movies<small>02</small></button><button>Series<small>03</small></button><button>Anime<small>04</small></button><button>Total watch time<small>05</small></button><button>The end?<small>06</small></button>
 </div></div>
 <header>
 <button id="logo" aria-label="Back to start">
