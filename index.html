@@ -182,6 +182,33 @@ select{cursor:pointer;padding:0 2.65em 0 1.2em}select option{color:#111;backgrou
 .shelves button[aria-pressed=true]{border-color:var(--lime);color:var(--lime)}
 .shelves span{font-size:.73em}
 .filters[hidden]{display:none}
+
+/* Media chapters retain the original colour palette and rotating chrome sculptures. */
+.media .copy{width:48%;left:6%;top:48%;transform:translateY(-50%)}
+#s2.media .copy{left:49%;width:47%}
+.media h2,#s2.media h2,#s3.media h2,#s4.media h2{font-size:clamp(4rem,10.6vw,10.5rem);line-height:.86;margin:.19em 0 .27em;letter-spacing:-.075em}
+.media .stop{font-family:Georgia,serif;font-weight:400}
+.mediaStats{display:grid;grid-template-columns:max-content 1fr;align-items:baseline;gap:.15rem .5rem;line-height:1.1;letter-spacing:-.025em}
+.mediaStats strong{font-size:clamp(2.4rem,5vw,5.7rem);font-weight:650;letter-spacing:-.075em;font-variant-numeric:tabular-nums}
+.mediaStats span{font-size:clamp(.85rem,1.45vw,1.4rem);font-weight:540}
+.mediaStats small{grid-column:1/-1;font-size:clamp(.85rem,1.15vw,1.12rem);opacity:.85}
+.media .actions,#s3.media .actions{flex-wrap:wrap;gap:8px;margin-top:4vh}
+.media .pill{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650}
+.media .pill:before{display:none}.media .pill:hover{transform:translateY(-3px)}
+#library .totalLine[hidden]{display:none}
+#library .filters{row-gap:7px}#library .filters button{flex:0 1 auto}
+@media(max-aspect-ratio:1/1){
+ .media .copy,#s2.media .copy,#s3.media .copy{left:4%;width:92%;top:13%;transform:none;text-align:center}
+ .media h2,#s2.media h2,#s3.media h2,#s4.media h2{font-size:min(17vw,11svh);margin:.22em 0 .2em}
+ .mediaStats{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+ .mediaStats strong{font-size:min(12vw,5.7svh)}.mediaStats small{width:100%;font-size:.82rem}
+ .media .actions,#s3.media .actions{margin-top:2svh;justify-content:center}
+ .media .actions .pill{padding:0 13px;height:36px;font-size:.76rem}
+ .media .kicker{gap:7px;font-size:.72rem}
+ .media .kicker b{padding:5px 8px}
+ #library .filters button{flex:1 1 auto}
+}
+@media(max-height:550px) and (orientation:landscape){.media h2,#s2.media h2,#s3.media h2,#s4.media h2{font-size:16vh}.mediaStats strong{font-size:10vh}.media .actions,#s3.media .actions{margin-top:2vh}}
 </style>
 </head>
 <body>
@@ -198,24 +225,26 @@ select{cursor:pointer;padding:0 2.65em 0 1.2em}select option{color:#111;backgrou
 </g></svg>
 <p class="kicker" id="tag">The art of doing absolutely nothing.</p>
 </section>
-<section class="scene" id="s1" aria-hidden="true"><div class="copy">
-<div class="kicker"><b>07:00 AM</b> Alarm no. 1</div>
-<h2>Bas <em>five</em><br>minutes.</h2>
-<p class="caption">Aankh khuli. Lunch ready tha.</p></div></section>
-<section class="scene" id="s2" aria-hidden="true"><div class="copy">
-<div class="kicker"><b>01:15 PM</b> A quick break</div>
-<h2>One<br>more <em>reel.</em></h2>
-<p class="caption">Ek aur. Phir pakka kaam.</p></div></section>
-<section class="scene" id="s3" aria-hidden="true"><div class="copy">
-<div class="kicker"><b>On screen</b> My watch history</div>
-<h2><span id="hours"></span><br><em>hours.</em></h2>
-<p class="caption">Bas ek episode dekhunga.</p>
-<div class="actions"><button class="pill" id="browse" aria-haspopup="dialog">Browse all titles</button><span id="duration"></span></div>
+<section class="scene media" id="s1" aria-label="Movies" aria-hidden="true"><div class="copy">
+<div class="kicker"><b id="movieCount">… titles</b> The movie collection</div>
+<h2>Movies<span class="stop">.</span></h2><div class="mediaStats"><strong id="movieHours">…</strong><span>estimated hours</span><small id="movieDays">Loading…</small></div>
+<div class="actions"><button class="pill" id="browseMovies" aria-haspopup="dialog">Explore movies</button></div>
 </div></section>
-<section class="scene" id="s4" aria-hidden="true"><div class="copy">
-<div class="kicker"><b>03:47 AM</b> Reality check</div>
-<h2>Kal <em>toh</em><br>aaj hai.</h2>
-<p class="caption">Screen time up 284%. Productivity missing.</p></div></section>
+<section class="scene media" id="s2" aria-label="Series" aria-hidden="true"><div class="copy">
+<div class="kicker"><b id="seriesCount">… titles</b> The series collection</div>
+<h2>Series<span class="stop">.</span></h2><div class="mediaStats"><strong id="seriesHours">…</strong><span>estimated hours</span><small id="seriesDays">Loading…</small></div>
+<div class="actions"><button class="pill" id="browseSeries" aria-haspopup="dialog">Explore series</button></div>
+</div></section>
+<section class="scene media" id="s3" aria-label="Anime" aria-hidden="true"><div class="copy">
+<div class="kicker"><b id="animeCount">… titles</b> Animation from Japan</div>
+<h2>Anime<span class="stop">.</span></h2><div class="mediaStats"><strong id="animeHours">…</strong><span>estimated hours</span><small id="animeDays">Loading…</small></div>
+<div class="actions animeActions"><button class="pill" id="browseAnimeShows" aria-haspopup="dialog">Anime series</button><button class="pill" id="browseAnimeMovies" aria-haspopup="dialog">Anime movies</button></div>
+</div></section>
+<section class="scene media" id="s4" aria-label="Total watch time" aria-hidden="true"><div class="copy">
+<div class="kicker"><b id="allCount">… titles</b> My watch history</div>
+<h2>Watched<span class="stop">.</span></h2><div class="mediaStats"><strong id="hours">…</strong><span>estimated hours</span><small id="duration">Loading…</small></div>
+<div class="actions"><button class="pill" id="browse" aria-haspopup="dialog">All watched</button><button class="pill" id="browseQueue" aria-haspopup="dialog">Watchlist</button></div>
+</div></section>
 <section class="scene" id="s5" aria-hidden="true"><div class="copy">
 <div class="kicker">Same time tomorrow?</div>
 <h2>Kal se<br><em>pakka.</em></h2><div class="actions"><button class="pill" id="again">Replay</button><button class="pill" id="share">My history</button></div>
@@ -225,7 +254,7 @@ select{cursor:pointer;padding:0 2.65em 0 1.2em}select option{color:#111;backgrou
 </div>
 </main>
 <div id="menu" inert><div class="links">
-<button>Madarchod.me<small>01</small></button><button>Bas five minutes<small>02</small></button><button>One more reel<small>03</small></button><button>My watch history<small>04</small></button><button>Kal toh aaj hai<small>05</small></button><button>Kal se pakka<small>06</small></button>
+<button>Madarchod.me<small>01</small></button><button>Movies<small>02</small></button><button>Series<small>03</small></button><button>Anime<small>04</small></button><button>Total watch time<small>05</small></button><button>Kal se pakka<small>06</small></button>
 </div></div>
 <header>
 <button id="logo" aria-label="Back to start">
@@ -242,7 +271,7 @@ select{cursor:pointer;padding:0 2.65em 0 1.2em}select option{color:#111;backgrou
 <div class="catalog">
 <div class="topline"><h2 id="libraryTitle">Watch <em>history.</em></h2><button class="pill" id="leave" autofocus>Close <svg height="16" width="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M2 14L14 2" stroke="currentColor" stroke-width="2"/></svg></button></div>
 <div class="totalLine"><strong id="runtime"></strong><span id="days"></span></div>
-<p class="syncNote">Watch archive · <span id="updated"></span></p><details><summary>How I counted</summary><p>I count each film once. For series I multiply regular episodes by the listed episode length. The original JustWatch import assumes full series. New Trakt shows use distinct watched episodes. To avoid double counting, a match keeps the higher episode count. Skipped episodes, rewatches and playback speed can change the actual time. Anime is also included in Movies or Series and counts once in the total.</p></details>
+<p class="syncNote">Watch archive · <span id="updated"></span></p><details><summary>How I counted</summary><p>I count each film once. For series I multiply regular episodes by the listed episode length. The original JustWatch import assumes full series. New Trakt shows use distinct watched episodes. Trakt-linked series use the latest watched episode count, including corrections. Unlinked JustWatch titles retain the original estimates. Rewatches, skipped episodes and playback speed may change the actual time. The Movies, Series and Anime categories are separate and sum to the overall total.</p></details>
 <div class="shelves" role="group" aria-label="Library view">
 <button id="historyShelf" aria-pressed="true">Watched <span></span></button>
 <button id="queueShelf" aria-pressed="false">Watchlist <span></span></button>
@@ -381,7 +410,25 @@ function make(kind){
  bar(-.223,-.316,-.223,.092,.589,.032,3);
  bar(-.223,.092,.141,-.112,.589,.032,3);
  bar(-.223,-.316,.141,-.112,.589,.032,3);
-}else if(kind==='clock'){
+}else if(kind==='reel'){
+  // Two polished flanges, a dark wound-film core and recessed circular spokes.
+  function disc(rad,front,mat){
+   surface(100,16,(u,v)=>{let a=u*TAU,r=.045+(rad-.045)*v;return [r*cos(a),r*sin(a),front]},mat,front>0?1:-1)
+  }
+  oval(0,0,0,.77,.77,.29,1,0,72);
+  for(let z of [-.255,.255]){
+   disc(.855,z,0);
+   tube(u=>[.82*cos(u*TAU),.82*sin(u*TAU),z],.047,0,100,20);
+   for(let k=0;k<6;k++){
+    let a=k*TAU/6,xx=.49*cos(a),yy=.49*sin(a);
+    oval(xx,yy,z+(z>0?.014:-.014),.213,.213,.042,1,0,40);
+    tube(u=>[xx+.215*cos(u*TAU),yy+.215*sin(u*TAU),z],.02,0,52,12);
+    oval(xx,yy,z+(z>0?.033:-.033),.14,.14,.02,1,0,32)
+   }
+   oval(0,0,z,.215,.215,.085,0,0,46);
+   oval(0,0,z+(z>0?.08:-.08),.091,.091,.035,1,0,32)
+  }
+ }else if(kind==='clock'){
  oval(0,-.061,0,.738,.738,.347,0,0,72);
  oval(0,-.061,.243,.626,.626,.12,3,0,64);
  tube(u=>[.635*cos(u*TAU),-.061+.635*sin(u*TAU),.244],.064,0,100,20);
@@ -448,7 +495,7 @@ const stage=$('stage'),canvas=$('gl'),motion=matchMedia('(prefers-reduced-motion
 let reduce=motion.matches;
 motion.onchange=e=>{reduce=e.matches};
 let W,H,unit,portrait,dpr,maxScroll;
-const names=['sun','clock','heart','tv','moon','wink'],objects={};
+const names=['sun','reel','tv','heart','moon','wink'],objects={};
 const colors=[[205,255,54],[255,129,172],[43,65,247],[255,207,51],[17,13,34],[255,105,45]],fg=['#080907','#110c0d','#fbf8eb','#100e0a','#ebdeff','#110b05'];
 const rgb=(a)=>'rgb('+a.join(',')+')';
 function model(name){return objects[name]||(objects[name]=make(name))}
@@ -620,7 +667,7 @@ function release(e){
 }
 hit.addEventListener('pointerup',release);hit.addEventListener('pointercancel',release);
 hit.onclick=e=>{if(e.detail===0)kick()};
-function kick(){if(current===3){$("browse").click();return}want+=TAU;startTime=performance.now();chime(current)}
+function kick(){if(current>=1&&current<=4){openLibrary(['All','Movies','Series','Anime','All'][current]);return}want+=TAU;startTime=performance.now();chime(current)}
 document.addEventListener('pointerleave',()=>{pointer=[0,0]});
 function paintTrail(now){
  points=points.filter(p=>now-p.t<290);
@@ -705,7 +752,7 @@ function render(ts){
  let p=reduce?Math.round(progress):progress,idx=Math.round(p),q=p-idx,z=abs(q);
  if(current!==idx){
  if(current!==-1)chime(idx);
- current=idx;theme(idx);hit.setAttribute("aria-label",idx===3?"Open watch history":"Spin the 3D sculpture");hit.title=idx===3?"Browse titles or drag to spin":"Drag to spin";if(idx===3)countTime();
+ current=idx;theme(idx);hit.setAttribute("aria-label",idx>=1&&idx<=4?"Browse this media collection":"Spin the 3D sculpture");hit.title=idx>=1&&idx<=4?"Browse titles or drag to spin":"Drag to spin";if(idx>=1&&idx<=4)countTime(idx);
  $('num').textContent='0'+(idx+1);$('instruction').textContent=idx===5?'Back to top':'Scroll to explore';
  for(let k=0;k<6;k++){
  let el=$('s'+k);el.style.visibility=k===idx?'visible':'hidden';el.setAttribute('aria-hidden',k!==idx);el.inert=k!==idx
@@ -728,9 +775,9 @@ function render(ts){
  $('roman').style.transform='translateX('+(-4*look[0]-slide*240)+'px)';
  $('script').style.transform='translateX('+(-6*look[0]+slide*320)+'px) rotate('+(slide*27)+'deg)'
  }
- let layout=portrait?[[.5,.612,.85],[.5,.687,.735],[.5,.687,.723],[.5,.696,.75],[.54,.687,.79],[.5,.694,.69]]:[[.5,.592,.599],[.746,.513,.721],[.248,.515,.639],[.749,.505,.709],[.77,.507,.743],[.748,.507,.733]];
+ let layout=portrait?[[.5,.612,.85],[.5,.735,.735],[.5,.735,.723],[.5,.735,.75],[.54,.735,.79],[.5,.694,.69]]:[[.5,.592,.599],[.746,.513,.721],[.248,.515,.639],[.749,.505,.709],[.77,.507,.743],[.748,.507,.733]];
  let [x,y,s]=layout[idx];
- let size=portrait?min(W*s,H*(idx===0?.50:idx===5?.36:idx===3?.364:.4)):min(H*s,W*(idx===0?.426:.46));
+ let size=portrait?min(W*s,H*(idx===0?.50:idx===5?.36:idx===3?.32:idx===1||idx===2||idx===4?.34:.4)):min(H*s,W*(idx===0?.426:.46));
  let phase=reduce?10:clamp((ts-startTime)/860),kickScale=phase<1?sin(phase*PI)*.15:0;
  x=mix(x,.5,turn)*W+look[0]*unit*.021+sin(t*.78)*unit*.007;
  y=mix(y,.51,turn)*H+look[1]*unit*.012+sin(t*1.47)*unit*.01;
@@ -739,7 +786,7 @@ function render(ts){
  let angle=[.21,-.24,.23,-.122,.29,-.2][idx]+sin(t*.8)*.065+look[0]*.12+turn*dir*1.92;
  let yaw=-.085+sin(t*.66)*.106+look[0]*.345+turn*dir*3.17+spin;
  let pitch=.065*cos(t*.95)+look[1]*.23+turn*.6+tilt;
- if(idx===3)yaw-=.17;
+ if(idx===2)yaw-=.17;
  if(idx===1&&sin(t*3)>.6)angle+=.052*sin(t*48);
  if(idx===2)display*=1+.055*max(0,sin(t*5))**5;
  let shade=$('shade');let sw=size*(.66+.025*cos(t*1.4)),sh=min(size*.072,H*.045);
@@ -761,7 +808,7 @@ function render(ts){
  let d=1+slide*2.3;
  let xx=x+size*(dx*d+.024*sin(t*1.43+k)+look[0]*.034),yy=y+size*(dy*d+.018*cos(t*1.51+k*2)+look[1]*.036);
  let a=rot+.17*cos(t*.91+k)+dir*turn*4;
- renderer.draw(idx===2?'heart':'star',xx,yy,size*r*(1-.6*slide),.11*sin(t+k),.25*cos(t+k),a)
+ renderer.draw(idx===3?'heart':'star',xx,yy,size*r*(1-.6*slide),.11*sin(t+k),.25*cos(t+k),a)
  });
  if(display>1)renderer.draw(names[idx],x,y,display,pitch,yaw,angle,1+.18*sin(2*PI*turn));
  if(points.length||redraw)paintTrail(ts);
@@ -776,40 +823,56 @@ const mapFilms=watched=>watched.map(([title,duration,episodes,anime,slug,traktId
 const sumTime=list=>list.reduce((n,f)=>n+f.time,0);
 let films=[],total=0,watchlistFilms=[];const formatNum=n=>n.toLocaleString('en-US');
 const hm=t=>[t>=60?formatNum(Math.floor(t/60))+'h':'',t%60||!t?t%60+'m':''].filter(Boolean).join(' ');
-const filters={All:()=>true,Movies:f=>!f.episodes,Series:f=>f.episodes,Anime:f=>f.anime};
+const filters={All:()=>true,Movies:f=>!f.anime&&!f.episodes,Series:f=>!f.anime&&!!f.episodes,Anime:f=>f.anime,'Anime series':f=>f.anime&&!!f.episodes,'Anime movies':f=>f.anime&&!f.episodes};
+const categories=['All','Movies','Series','Anime','All'];
+const statKeys=['','movie','series','anime','all'];
 let selected='All',counter,inQueue=false;
 const watchedSort=[...$('order').options];
-function shelf(next){
- inQueue=next;
- if(library.open)history.replaceState(null,'',next?'#watchlist':'#watched');
+function labelCounts(){
+ for(let i=1;i<=4;i++){
+  const list=films.filter(filters[categories[i]]),mins=sumTime(list),prefix=statKeys[i];
+  $(prefix+'Count').textContent=syncDate?formatNum(list.length)+' titles':'… titles';
+  $(i===4?'hours':prefix+'Hours').textContent=syncDate?formatNum(Math.floor(mins/60)):'…';
+  $(i===4?'duration':prefix+'Days').textContent=syncDate?Math.floor(mins/1440)+' days '+hm(mins%1440)+' nonstop':'Loading…';
+ }
+ for(const [id,filter] of [['browseAnimeShows','Anime series'],['browseAnimeMovies','Anime movies']]){
+  const list=films.filter(filters[filter]);$(id).textContent=filter+(syncDate?' · '+list.length:'');
+ }
+}
+function shelf(next,kind='All'){
+ inQueue=next;selected=kind;
+ if(library.open)history.replaceState(null,'',next?'#watchlist':hashFor(kind));
  $('historyShelf').setAttribute('aria-pressed',!next);
  $('queueShelf').setAttribute('aria-pressed',next);
  group.hidden=next;
  $('metric').textContent=next?'Year':'Est. time';
- $('query').value='';selected='All';
+ $('query').value='';
  $('order').replaceChildren(...(next?[new Option('Trakt order','list'),new Option('A to Z','alpha')]:watchedSort));
  $('order').selectedIndex=0;listTitles()
 }
 $('historyShelf').onclick=()=>shelf(false);
 $('queueShelf').onclick=()=>shelf(true);
-function countTime(){
+function countTime(idx=current){
  cancelAnimationFrame(counter);
- const start=performance.now(),end=Math.floor(total/60);
- function tick(now){
-  const ratio=reduce?1:clamp((now-start)/1050);
-  $('hours').textContent=formatNum(Math.round(end*(1-pow(1-ratio,4))));
-  if(ratio<1)counter=requestAnimationFrame(tick)
- }
- tick(start);
+ if(!syncDate||idx<1||idx>4)return;
+ const id=idx===4?'hours':statKeys[idx]+'Hours',end=Math.floor(sumTime(films.filter(filters[categories[idx]]))/60),start=performance.now();
+ function tick(now){const ratio=reduce?1:clamp((now-start)/900);$(id).textContent=formatNum(Math.round(end*(1-pow(1-ratio,4))));if(ratio<1)counter=requestAnimationFrame(tick)}
+ tick(start)
 }
+const hashFor=kind=>({Movies:'#movies',Series:'#series',Anime:'#anime','Anime series':'#anime-series','Anime movies':'#anime-movies'}[kind]||'#watched');
 function node(tag,value,css){
  let el=document.createElement(tag);el.textContent=value;if(css)el.className=css;return el
 }
 for(const [label,test] of Object.entries(filters)){
  let b=node('button',label);b.append(node('span',films.filter(test).length));
- b.onclick=()=>{selected=label;listTitles()};b.dataset.kind=label;group.append(b)
+ b.onclick=()=>{selected=label;history.replaceState(null,'',hashFor(label));listTitles()};b.dataset.kind=label;group.append(b)
 }
 function listTitles(){
+ const section=films.filter(filters[selected]),mins=sumTime(section);
+ $('libraryTitle').textContent=inQueue?'Watchlist.':selected==='All'?'Watch history.':selected+'.';
+ $('runtime').textContent=syncDate?hm(mins):'…';
+ $('days').textContent=syncDate?'Estimated · '+Math.floor(mins/1440)+' days '+hm(mins%1440)+' nonstop':'';
+ $('runtime').parentElement.hidden=inQueue;
  if(!syncDate){$('titles').replaceChildren(node('p',$('updated').textContent));$('topList').hidden=true;return}
  for(let b of group.children)b.setAttribute('aria-pressed',b.dataset.kind===selected);
  let term=normalizeTitle($('query').value),list=(inQueue?watchlistFilms:films).filter(f=>(inQueue||filters[selected](f))&&f.key.includes(term));
@@ -833,7 +896,7 @@ function listTitles(){
   row.append(name,meta,node('span',hm(f.time),'length'));contents.append(row)
  }
  if(inQueue&&!watchlistFilms.length)contents.append(node('p',queue?'Your Trakt watchlist is empty.':'No watchlist entries yet.'));
- else if(!list.length){let reset=node('button','Clear filters','pill');reset.onclick=()=>{selected='All';$('query').value='';listTitles();$('query').focus()};contents.append(node('p','No matching titles.'),reset)}
+ else if(!list.length){let reset=node('button','Clear filters','pill');reset.onclick=()=>{$('query').value='';listTitles();$('query').focus()};contents.append(node('p','No matching titles.'),reset)}
  $('titles').replaceChildren(contents);
  $('topList').hidden=list.length<10;
  library.scrollTop=0
@@ -841,18 +904,25 @@ function listTitles(){
 $('query').oninput=$('order').onchange=listTitles;
 $('topList').onclick=()=>{library.scrollTop=0;$('leave').focus()};
 $('leave').onclick=()=>library.close();
-$('watched').onclick=$('browse').onclick=()=>{
+function openLibrary(kind='All',next=false){
  stop();if(menuOpen)menu(false);
- points=[];listTitles();library.showModal();history.replaceState(null,'',inQueue?'#watchlist':'#watched');root.classList.add('browsing');library.scrollTop=0
-};
+ shelf(next,kind);points=[];if(!library.open)library.showModal();
+ history.replaceState(null,'',next?'#watchlist':hashFor(kind));root.classList.add('browsing');library.scrollTop=0
+}
+$('watched').onclick=$('browse').onclick=()=>openLibrary();
+$('browseMovies').onclick=()=>openLibrary('Movies');
+$('browseSeries').onclick=()=>openLibrary('Series');
+$('browseAnimeShows').onclick=()=>openLibrary('Anime series');
+$('browseAnimeMovies').onclick=()=>openLibrary('Anime movies');
+$('browseQueue').onclick=()=>openLibrary('All',true);
 library.onclose=()=>{history.replaceState(null,'',location.pathname);root.classList.remove('browsing');redraw=true;scrollStamp=performance.now()};
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-const deepLink=['#watched','#watchlist','#history'].includes(location.hash);
-scrollTo(0,deepLink?(root.scrollHeight-innerHeight)*.6:0);
-$('hours').textContent='…';$('runtime').textContent='…';$('updated').textContent='Loading titles…';
-if(location.hash==='#watchlist')shelf(true);
-if(['#watched','#watchlist'].includes(location.hash))$('watched').click();
-
+const linkKinds={'#movies':'Movies','#series':'Series','#anime':'Anime','#anime-series':'Anime series','#anime-movies':'Anime movies','#watched':'All','#watchlist':'All'};
+const linkKind=linkKinds[location.hash],nextQueue=location.hash==='#watchlist';
+const deepIndex=linkKind?({Movies:1,Series:2,Anime:3,'Anime series':3,'Anime movies':3,All:4}[linkKind]):0;
+scrollTo(0,(root.scrollHeight-innerHeight)*deepIndex/5);
+$('updated').textContent='Loading titles…';labelCounts();
+if(linkKind)openLibrary(linkKind,nextQueue);
 resize();progress=target;settled=Math.round(target);requestAnimationFrame(render);
 
 
@@ -866,30 +936,23 @@ function applyArchive(data){
  $('historyShelf').firstElementChild.textContent=films.length;
  $('queueShelf').firstElementChild.textContent=queue.length;
  for(let b of group.children)b.firstElementChild.textContent=films.filter(filters[b.dataset.kind]).length;
- $('hours').textContent=formatNum(Math.floor(total/60));
-$('duration').textContent='Est. '+Math.floor(total/1440)+' days';
-$('browse').textContent='Browse '+films.length+' titles';
-$('runtime').textContent=hm(total);
-$('days').textContent='Estimated • '+Math.floor(total/1440)+' days '+hm(total%1440)+' nonstop';
-$('updated').textContent='Updated '+new Date(syncDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
-
+ labelCounts();
+ $('updated').textContent='Synced '+new Date(syncDate).toLocaleString();
  if(library.open){listTitles();library.scrollTop=scroll}
- if(current===3&&!library.open)countTime();
+ if(current>=1&&current<=4&&!library.open)countTime(current);
  try{localStorage.setItem('mad-watch-1',JSON.stringify(data))}catch{}
 }
 try{applyArchive(JSON.parse(localStorage.getItem('mad-watch-1')))}catch{}
-const archiveURL='https://raw.githubusercontent.com/ayushraj300305/ayushraj300305.github.io/main/archive.json';
+const service='https://raw.githubusercontent.com/ayushraj300305/ayushraj300305.github.io/main/archive.json';
 let busy=false,lastRefresh=0;
 async function updateArchive(){
  if(document.hidden||busy||Date.now()-lastRefresh<60000)return;
  busy=true;lastRefresh=Date.now();
- for(const url of [archiveURL]){
-  try{
-   const r=await fetch(url,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
-   if(!r.ok)throw Error();
-   applyArchive(await r.json());
-  }catch{}
- }
+ try{
+  const r=await fetch(service+'?t='+Date.now(),{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error();
+  applyArchive(await r.json());
+ }catch{}
  if(!syncDate){
   $('updated').textContent='Could not load titles. Retrying…';if(library.open)listTitles();
   lastRefresh=0;setTimeout(updateArchive,15000)
