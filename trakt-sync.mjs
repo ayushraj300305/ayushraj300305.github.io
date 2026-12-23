@@ -60,9 +60,35 @@ function watchlist(items){
   const uid=type+':'+detail?.ids?.trakt;
   if(!['movie','show','season','episode'].includes(type)||!detail?.ids?.trakt||!t?.title||seen.has(uid))throw Error('incomplete');
   seen.add(uid);
-  let label={movie:'Movie',show:'Series',season:'Season '+detail.number,episode:'S'+detail.season+' · E'+detail.number}[type];
-  return {title:String(t.title),label,year:t.year||'',path:(item.movie?'movies/':'shows/')+encodeURIComponent(t.ids.slug||t.ids.trakt)};
+  const label={movie:'Movie',show:'Series',season:'Season '+detail.number,episode:'S'+detail.season+' · E'+detail.number}[type];
+  const genres=new Set(Array.isArray(t.genres)?t.genres.filter(genre=>typeof genre==='string'):[]);
+  if(genres.has('animation')&&(t.country==='jp'||t.language==='ja'))genres.add('anime');
+  return {title:String(t.title),label,year:t.year||'',path:(item.movie?'movies/':'shows/')+encodeURIComponent(t.ids.slug||t.ids.trakt),genres:[...genres].sort()};
  });
+}
+async function fillWatchlistGenres(auth,items,existing){
+ const saved=new Map(existing.filter(entry=>entry.genres?.length).map(entry=>[entry.path,entry.genres]));
+ let lookups=15;
+ for(const item of items){
+  const title=item.movie||item.show;
+  if(!title?.ids?.trakt||title.genres?.length)continue;
+  const kind=item.movie?'movies':'shows';
+  const path=kind+'/'+encodeURIComponent(title.ids.slug||title.ids.trakt);
+  if(saved.has(path)){title.genres=saved.get(path);continue}
+  if(lookups<=0)continue;
+  lookups--;
+  try{
+   const response=await apiGet(auth,'https://api.trakt.tv/'+kind+'/'+encodeURIComponent(title.ids.trakt)+'?extended=full');
+   if(response.status===429){lookups=0;continue}
+   if(!response.ok)continue;
+   const detail=await response.json();
+   if(detail.ids?.trakt===title.ids.trakt&&Array.isArray(detail.genres)){
+    title.genres=detail.genres;
+    title.country=detail.country;
+    title.language=detail.language
+   }
+  }catch{}
+ }
 }
 export function combine(existing,items){
  const rows=existing.map(row=>row.slice()),oldids=new Map(),names=new Map(),seen=new Set(),removed=new Set();
@@ -137,7 +163,9 @@ async function run(){
  const file='archive.json', initial=!existsSync(file);
  if(initial)throw Error('Missing archive.json. Restore the last successful archive from Git history.');
  const archive=JSON.parse(readFileSync(file,'utf8'));
- const queue=watchlist(await getTracked(auth,'watchlist'));
+ const queuedItems=await getTracked(auth,'watchlist');
+ await fillWatchlistGenres(auth,queuedItems,archive.queue??[]);
+ const queue=watchlist(queuedItems);
  const movies=await getTracked(auth,'movies'),shows=await getTracked(auth,'shows');
 
  const items=[...movies,...shows];
