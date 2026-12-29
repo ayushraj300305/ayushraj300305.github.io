@@ -128,6 +128,9 @@ select{cursor:pointer;padding:0 2.65em 0 1.2em}select option{color:#111;backgrou
 .film strong span{font-weight:400;font-family:Georgia,serif;font-style:italic}
 .format{font-size:1rem;letter-spacing:-.02em;color:#c8c8bf}
 .length{font-size:clamp(1.1rem,1.65vw,2rem);text-align:right;font-variant-numeric:tabular-nums}
+.watch-detail{display:grid;justify-items:end;gap:.3rem}
+.watch-date{font-size:.85rem;color:#c8c8bf;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1000px){.watch-detail{grid-area:1/2/3/3;align-self:center}.watch-date{font-size:.75rem}}
 @media(hover:hover){a.film:hover{color:var(--lime);padding-left:1.1vw}}
 #topList{margin:2rem auto;display:flex}#topList[hidden]{display:none}
 @media(max-aspect-ratio:1/1){
@@ -819,8 +822,8 @@ function render(ts){
 }
 const library=$('library'), group=library.querySelector('.filters');
 const normalizeTitle=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
-const mapFilms=watched=>watched.map(([title,duration,episodes,anime,slug,traktId,provider])=>({
- title,duration,episodes,anime,slug,traktId,provider,time:duration*(episodes||1),
+const mapFilms=watched=>watched.map(([title,duration,episodes,anime,slug,traktId,provider,verification,watchDate])=>({
+ title,duration,episodes,anime,slug,traktId,provider,watchDate,time:duration*(episodes||1),
  key:normalizeTitle(title+' '+slug)
 }));
 const sumTime=list=>list.reduce((n,f)=>n+f.time,0);
@@ -896,7 +899,13 @@ function listTitles(){
   if(f.slug==='attack-on-titan'&&f.episodes)name.append(node('span',' / Attack on Titan'));
   const type=(f.anime?'Anime ':'')+(f.episodes?'Series':'Movie');
   let meta=node('span',type+(f.episodes?' · '+f.episodes+' eps × '+f.duration+'m':''),'format');
-  row.append(name,meta,node('span',hm(f.time),'length'));contents.append(row)
+  const details=node('span','','watch-detail');
+  details.append(node('span',hm(f.time),'length'));
+  const date=f.watchDate&&/^\d{4}-\d{2}-\d{2}$/.test(f.watchDate)?f.watchDate:null;
+  const label=date?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date)):'Date unknown';
+  const stamp=node(date?'time':'span',label,'watch-date');
+  if(date){stamp.dateTime=date;stamp.title='Last watched (UTC)'}
+  details.append(stamp);row.append(name,meta,details);contents.append(row)
  }
  if(inQueue&&!watchlistFilms.length)contents.append(node('p',queue?'Your Trakt watchlist is empty.':'No watchlist entries yet.'));
  else if(!list.length){let reset=node('button','Clear filters','pill');reset.onclick=()=>{$('query').value='';listTitles();$('query').focus()};contents.append(node('p','No matching titles.'),reset)}

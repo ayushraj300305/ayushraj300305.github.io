@@ -120,7 +120,10 @@ export function combine(existing,items){
    eps=unique.size;
    if(!eps){if(known)removed.add(known);continue}
   }
+  const candidateDate=String(item.last_watched_at||'').slice(0,10);
+  const watchDate=/^\d{4}-\d{2}-\d{2}$/.test(candidateDate)&&candidateDate>='1970-01-02'?candidateDate:null;
   if(known){
+   if(watchDate)known[8]=watchDate;
    known[2]=eps;known[5]=id;oldids.set(key,known);
    // Preserve the original JustWatch link and runtime, but mark the title as verified in Trakt.
    known[7]='verified';continue;
@@ -129,7 +132,7 @@ export function combine(existing,items){
   const anime=t.genres?.includes('anime')||(t.genres?.includes('animation')&&(t.country==='jp'||t.language==='ja'));
   const row=[t.title,mins,eps,!!anime,slug];
   if(!valid(row)){pending++;continue}
-  row.push(id,'trakt','verified');rows.unshift(row);oldids.set(key,row);
+  row.push(id,'trakt','verified');if(watchDate)row.push(watchDate);rows.unshift(row);oldids.set(key,row);
  }
  // Trakt-linked titles track the authenticated snapshot exactly. Keep unmatched legacy imports.
  const result=rows.filter(r=>!removed.has(r)&&(!r[5]||seen.has((r[2]?'s':'m')+String(r[5]))));
